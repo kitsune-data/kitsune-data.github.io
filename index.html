@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitsune — Data Systems, Automation &amp; Internal Tools</title>
+<meta name="description" content="Kitsune builds data systems, automation and internal tools: ETL pipelines, Power BI and reporting, process automation, LLM integration and internal web apps. Remote, Australia or Japan.">
+<meta name="author" content="Kitsune">
+<meta name="theme-color" content="#111418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111418'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%231668b8' stroke-width='4'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitsune — Data Systems, Automation & Internal Tools">
+<meta property="og:description" content="ETL pipelines, Power BI and reporting, process automation, LLM integration and internal web apps. Remote, Australia or Japan.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kitsune — Data Systems, Automation & Internal Tools">
+<meta name="twitter:description" content="ETL pipelines, Power BI and reporting, process automation, LLM integration and internal web apps.">
+<meta name="twitter:image" content="og.png">
+<meta name="claude:search" content="A one-page studio portfolio for a data, automation and internal-tools practice. A metro-map style diagram shows projects as stations on five lines: apps, data, automation, AI and web. Below are filterable project cards, a short about section with experience and skills, and contact links. Similar to a developer or data studio portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a builder's portfolio, plain and specific
+   IDEA a metro map: each kind of work is a coloured line, each project a station on it
+   PICTURE the hero map of three lines (data, web, automation) with every project as a clickable station
+   COLOUR white ground, ink black, line colours blue (data), amber (web), green (automation), red accent; night #0e1116
+   TYPE Figtree 800 display + Figtree 400/500 text
+   LAYOUT title and intro across the top, map full width beneath, then project cards; phone stacks title, map, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5a626c,#9aa3ad);--rule:light-dark(#e3e6ea,#262b33);--panel:light-dark(#f4f6f8,#161a21);--data:#1668b8;--web:#737e8b;--auto:#737e8b;--ai:#737e8b;--red:#737e8b;--accent:#1668b8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+nav .me{font-weight:800;font-size:18px;margin-right:auto;text-decoration:none}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#top">kitsune</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#do">Skills</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<style>
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.hero .lede{font-size:18px;margin:0}
+.map{margin-top:24px;min-height:330px}
+.map svg text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.map svg text.ln{font-weight:800;font-size:15px}
+.map svg a:hover circle,.map svg a:focus circle{fill:var(--ink)}
+.map svg a{cursor:pointer}
+.cap{font-size:14px;margin:8px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px 36px;margin-top:28px}
+.facts div{font-size:15px}
+.facts b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:22px}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
+.avail i{width:9px;height:9px;border-radius:50%;background:#2fa36a;box-shadow:0 0 0 3px color-mix(in srgb,#2fa36a 25%,transparent)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover,.btn:focus-visible{opacity:.88}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.map{min-height:560px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <h1>We build data systems, automation and internal tools.</h1>
+    <p class="lede">Kitsune delivers end-to-end business systems: requirements gathering, ETL pipelines, BI and reporting, process automation, LLM features and retrieval-augmented generation (RAG), and internal web apps, through to user testing, training and production support. Bilingual English/Japanese work, built for a Japanese hospitality and real-estate group with stakeholders across operations, sales, marketing and senior leadership.</p>
+  </div>
+  <div class="cta">
+    <span class="avail"><i></i>Available for roles &amp; contracts — remote · Australia · Japan</span>
+    <a class="btn" href="#contact">Get in touch</a>
+    <a class="btn ghost" href="#projects">See the work</a>
+  </div>
+  <div class="facts">
+    <div><b>~5 FTE</b>of manual work automated annually (est.)</div>
+    <div><b>10,000+</b>customer emails automated per year, in 3 languages</div>
+    <div><b>7</b>departments supported with apps, reporting and automation</div>
+  </div>
+  <div class="fig map" id="map" role="img" aria-label="Project map with three lines: data, web and automation, each project a station."><svg id="mapsvg"></svg></div>
+  <p class="cap mute">Project map: each line is a capability, each stop a project. Tap a stop to jump to it.</p>
+</div></header>
+
+
+
+<style>
+.projects{border-top:1px solid var(--rule)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:600 15px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.filters button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.filters button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:3px solid var(--data);outline-offset:2px}
+.sub{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:40px 0 0}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg);scroll-margin-top:84px}
+.card .shot{width:100%;aspect-ratio:1200/750;object-fit:cover;border:1px solid var(--rule);border-radius:8px;background:#fff;display:block}
+.card.big .shot{align-self:center}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.card .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.card .tag i{width:22px;height:8px;border-radius:4px;display:inline-block}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--auto) 16%,var(--bg));color:light-dark(#006b3c,#5fd39a);white-space:nowrap}
+.st.trial{background:color-mix(in srgb,var(--web) 22%,var(--bg));color:light-dark(#7a5600,#ffd166)}
+.card h3{font-size:22px}
+.card p{margin:0;font-size:15px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px}
+.card dt{font-weight:700}
+.card dd{margin:0;color:var(--mute)}
+.card dd.imp{color:var(--ink);font-weight:700}
+.card details summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center}
+.card details p{margin-top:6px}
+.card a.go{font-weight:700;text-decoration:none;margin-top:auto}
+.card a.go:hover,.card a.go:focus-visible{text-decoration:underline}
+.card .chips{margin-top:auto;padding-top:4px}
+.card.hide,.grp.hide{display:none}
+.card:target{outline:3px solid var(--ink);outline-offset:3px}
+.est{font-size:13px;margin-top:10px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cases,.cards{grid-template-columns:minmax(0,1fr)}.card.big{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.card dl{grid-template-columns:minmax(0,1fr)}.card dt{margin-top:4px}}
+.app{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel);display:grid;grid-template-columns:130px minmax(0,1fr);min-height:250px;font-size:12px}
+.app .side{background:var(--ink);color:var(--bg);padding:12px 8px;display:flex;flex-direction:column;gap:3px}
+.app .side b{font-size:13px;margin-bottom:6px}
+.app .side span{padding:4px 7px;border-radius:5px;opacity:.75}
+.app .side span.on{background:var(--data);opacity:1;color:#fff}
+.app .main{padding:12px;display:grid;gap:10px;align-content:start}
+.app .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.app .kp div{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px}
+.app .kp i,.app .rows i{display:block;height:8px;border-radius:4px;background:var(--rule);margin-top:5px}
+.app .bars{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px;display:flex;align-items:flex-end;gap:5px;height:100px}
+.app .bars i{flex:1;border-radius:3px 3px 0 0;background:var(--data)}
+.app .bars i:nth-child(3n){background:var(--web)}
+.app .rows{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 10px 10px}
+.note{font-size:13px;margin-top:6px!important}
+@media(max-width:520px){.app{grid-template-columns:minmax(0,1fr)}.app .side{flex-direction:row;flex-wrap:wrap}.app .side b{width:100%;margin:0}}
+</style>
+<section class="band projects" id="projects"><div class="wrap">
+  <div class="phead">
+    <h2>Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="apps" aria-pressed="false"><i style="background:var(--red)"></i>Apps</button>
+      <button type="button" data-f="data" aria-pressed="false"><i style="background:var(--data)"></i>Data</button>
+      <button type="button" data-f="auto" aria-pressed="false"><i style="background:var(--auto)"></i>Automation</button>
+      <button type="button" data-f="ai" aria-pressed="false"><i style="background:var(--ai)"></i>AI</button>
+      <button type="button" data-f="web" aria-pressed="false"><i style="background:var(--web)"></i>Web</button>
+    </div>
+  </div>
+
+  <div class="grp"><p class="sub">Case studies</p>
+  <div class="cases">
+    <article class="card big" id="staff-app" data-k="apps">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="top"><span class="tag"><i style="background:var(--red)"></i>Apps</span><span class="st">Live</span></div>
+        <h3>Staff operations app</h3>
+        <dl>
+          <dt>Challenge</dt><dd>Seven departments juggling separate systems and spreadsheets.</dd>
+          <dt>Solution</dt><dd>One internal app for bookings, reception, enquiries, quotes, CRM, owner reporting and dashboards.</dd>
+          <dt>Impact</dt><dd class="imp">Adopted across 7 departments, with 60 staff accounts.</dd>
+        </dl>
+        <details><summary>Read more</summary><p class="mute">Booking viewers, reception and reservations tools, enquiry tracking, quotation workflows, payment exceptions, guest services, a built-in CRM, owner reporting and management dashboards, with role-based access for reception, reservations, guest services, asset management, facilities, marketing and real estate.</p></details>
+        <div class="chips"><span>Python</span><span>Streamlit</span><span>pandas</span><span>SQLite</span><span>Microsoft sign-in</span></div>
+      </div>
+      <img class="shot" src="staff-app.png" alt="" loading="lazy">
+    </article>
+
+    <article class="card" id="ai-enquiry" data-k="ai">
+        <img class="shot" src="ai-enquiry.png" alt="" loading="lazy">
+        <div class="top"><span class="tag"><i style="background:var(--ai)"></i>AI</span><span class="st">Live</span></div>
+        <h3>AI enquiry assistant</h3>
+        <dl>
+          <dt>Challenge</dt><dd>Staff gathered customer history and property facts by hand for every reply.</dd>
+          <dt>Solution</dt><dd>A retrieval-augmented (RAG) LLM assistant that pulls CRM, property and past-correspondence context into the prompt and drafts replies, messages and call briefs.</dd>
+          <dt>Impact</dt><dd class="imp">Faster, better-informed replies, with human-in-the-loop review and approval on every message before it sends.</dd>
+        </dl>
+        <details><summary>Read more</summary><p class="mute">Enquiries come in through web forms and n8n, and CRM records are created or updated automatically. The assistant drafts an email, a WhatsApp/LINE message or a phone briefing, with an English translation when the reply is in another language. Under the hood: retrieval-augmented generation over CRM and property records, tool/function calling and structured outputs (Pydantic), with human-in-the-loop review — nothing reaches customers automatically.</p></details>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>n8n</span><span>OpenAI API</span><span>RAG</span><span>Function calling</span><span>Structured outputs</span><span>GraphQL</span></div>
+    </article>
+
+    <article class="card" id="guest-comms" data-k="auto">
+        <img class="shot" src="guest-comms.png" alt="" loading="lazy">
+        <div class="top"><span class="tag"><i style="background:var(--auto)"></i>Automation</span><span class="st">Live</span></div>
+        <h3>Multilingual guest communications</h3>
+        <dl>
+          <dt>Challenge</dt><dd>Every booking email was adapted by hand for property, season, language and booking type.</dd>
+          <dt>Solution</dt><dd>A rule-driven email journey in English, Japanese and Chinese, connected to live booking data.</dd>
+          <dt>Impact</dt><dd class="imp">10,000+ emails a year automated, consistent and accurate.</dd>
+        </dl>
+        <details><summary>Read more</summary><p class="mute">Confirmation, two pre-arrival stages, final arrival instructions, payment reminders and post-stay feedback. Timing follows the season (14 and 7 days out in winter, 7 and 3 in summer), and content changes by property, booking source, payment and check-in status. Replaced outdated names, parking and access details that used to creep into manual emails.</p></details>
+        <div class="chips"><span>Python</span><span>Microsoft Graph</span><span>SharePoint</span><span>HTML email</span></div>
+    </article>
+
+    <article class="card" id="facilities" data-k="apps">
+        <img class="shot" src="facilities.png" alt="" loading="lazy">
+        <div class="top"><span class="tag"><i style="background:var(--red)"></i>Apps</span><span class="st">Live</span></div>
+        <h3>Maintenance &amp; helpdesk app</h3>
+        <dl>
+          <dt>Challenge</dt><dd>Maintenance tickets searched, edited and created one at a time.</dd>
+          <dt>Solution</dt><dd>A bilingual English/Japanese app on the helpdesk: search, daily priorities, bulk updates and recurring tasks.</dd>
+          <dt>Impact</dt><dd class="imp">Cut the team's most frequent tasks from one-by-one edits to guided, validated bulk workflows.</dd>
+        </dl>
+        <details><summary>Read more</summary><p class="mute">Ticket search with history, a daily priorities brief, Excel export and re-upload with preview and approval, and batch creation of regular tasks after confirmation. A snow-clearing schedule ran as a limited trial.</p></details>
+        <div class="chips"><span>FastAPI</span><span>JavaScript</span><span>SQLite</span><span>Freshdesk API</span><span>Docker</span></div>
+    </article>
+
+    <article class="card" id="revenue" data-k="data">
+        <img class="shot" src="revenue.png" alt="" loading="lazy">
+        <div class="top"><span class="tag"><i style="background:var(--data)"></i>Data</span><span class="st">Ongoing</span></div>
+        <h3>Revenue and commercial analysis</h3>
+        <dl>
+          <dt>Challenge</dt><dd>Headline revenue totals masked where the real seasonal gaps and under-performing properties were.</dd>
+          <dt>Solution</dt><dd>Fortnightly commercial reviews for senior leadership — booking pace and pickup, occupancy, ADR, channel mix and like-for-like property performance against budget and prior year.</dd>
+          <dt>Impact</dt><dd class="imp">Replaced broad discounting with targeted, date-specific minimum-stay and pricing moves, and refocused seasonal marketing on the biggest gaps.</dd>
+        </dl>
+        <details><summary>Read more</summary><p class="mute">Analysis spans booking windows, source markets and channels, competitor pricing, and the economics of discounts and commissions. Rather than blanket rate cuts, minimum-stay and pricing changes were applied gap-by-gap to the specific dates and properties that were lagging, and advertising spend shifted to the periods with the most to gain.</p></details>
+        <div class="chips"><span>Python</span><span>pandas</span><span>Power BI</span><span>Excel</span></div>
+    </article>
+
+    <article class="card" id="accuracy" data-k="data">
+        <img class="shot" src="accuracy.png" alt="" loading="lazy">
+        <div class="top"><span class="tag"><i style="background:var(--data)"></i>Data</span><span class="st">Live</span></div>
+        <h3>Fixing inherited reporting</h3>
+        <dl>
+          <dt>Challenge</dt><dd>Inherited Power BI reports where dashboards and exports disagreed.</dd>
+          <dt>Solution</dt><dd>Traced and fixed voided postings, a double-counting join and broken property mappings.</dd>
+          <dt>Impact</dt><dd class="imp">Restored data integrity: totals reconcile with source systems.</dd>
+        </dl>
+        <details><summary>Read more</summary><p class="mute">Voided postings had slipped into owner financial reports, a duplicate join doubled some results, and renamed properties silently dropped out of reports. Fixed the cleaning logic, joins and mappings, added regression checks, and reconciled screen totals with exports and original sources.</p></details>
+        <div class="chips"><span>Power BI</span><span>DAX</span><span>Python</span><span>SQLite</span><span>Reconciliation</span></div>
+    </article>
+
+    <article class="card" id="daily-ops" data-k="auto">
+        <img class="shot" src="daily-ops.png" alt="" loading="lazy">
+        <div class="top"><span class="tag"><i style="background:var(--auto)"></i>Automation</span><span class="st">Live</span></div>
+        <h3>Daily operations automation</h3>
+        <dl>
+          <dt>Challenge</dt><dd>Teams compiled booking, payment and arrival information by hand every day.</dd>
+          <dt>Solution</dt><dd>Scheduled pipelines for handovers, run sheets, payment follow-ups and emergency reports.</dd>
+          <dt>Impact</dt><dd class="imp">Daily reporting that runs reliably with minimal manual prep and flags its own stale data.</dd>
+        </dl>
+        <details><summary>Read more</summary><p class="mute">Also covers arrival information and breakfast, guest and parking reports, plus two emergency-report editions a day, each with data-freshness checks.</p></details>
+        <div class="chips"><span>Python</span><span>pandas</span><span>Selenium</span><span>Microsoft Graph</span><span>Docker</span></div>
+    </article>
+  </div>
+  <p class="est mute">Across reporting, guest emails, payments, enquiries, owner reporting and daily operations, this work saves an estimated five full-time roles of manual effort a year — the data preparation and reporting alone previously took two full-time staff.</p>
+  </div>
+
+  <div class="grp"><p class="sub">Additional projects</p>
+  <div class="cards">
+    <article class="card" id="pipeline" data-k="data">
+      <img class="shot" src="pipeline.png" alt="" loading="lazy">
+      <div class="top"><span class="tag"><i style="background:var(--data)"></i>Data</span><span class="st">Live</span></div>
+      <h3>Daily data pipeline</h3>
+      <p class="mute">One daily workflow cleans 20 source exports into nine core datasets that feed the apps, reports and ten Power BI models refreshed every day.</p>
+      <div class="chips"><span>ETL</span><span>REST</span><span>Power BI</span></div>
+    </article>
+    <article class="card" id="marketing" data-k="data">
+      <img class="shot" src="marketing.png" alt="" loading="lazy">
+      <div class="top"><span class="tag"><i style="background:var(--data)"></i>Data</span><span class="st">Live</span></div>
+      <h3>Marketing and sales reporting</h3>
+      <p class="mute">Reporting that links campaigns to enquiries, bookings and sales across GA4, Google Ads, Meta and Mailchimp, plus CRM dashboards with sales stages and weighted commission forecasts.</p>
+      <div class="chips"><span>GA4</span><span>Google Ads</span><span>Meta</span><span>Freshsales</span></div>
+    </article>
+    <article class="card" id="pricing" data-k="data">
+      <img class="shot" src="pricing.png" alt="" loading="lazy">
+      <div class="top"><span class="tag"><i style="background:var(--data)"></i>Data</span><span class="st">Live</span></div>
+      <h3>Competitor pricing tracker</h3>
+      <p class="mute">A weekly pipeline benchmarking rates and occupancy against competing properties listed online.</p>
+      <div class="chips"><span>Python</span><span>Selenium</span><span>Excel</span></div>
+    </article>
+    <article class="card" id="owner-emails" data-k="auto">
+      <img class="shot" src="owner-emails.png" alt="" loading="lazy">
+      <div class="top"><span class="tag"><i style="background:var(--auto)"></i>Automation</span><span class="st">Live</span></div>
+      <h3>Stakeholder reporting &amp; approvals</h3>
+      <p class="mute">Owner and stakeholder booking views, stay reports and supplier-task summaries, plus approval emails for maintenance jobs drafted from pricing sheets and owner records.</p>
+      <div class="chips"><span>Python</span><span>Streamlit</span><span>Mailchimp API</span></div>
+    </article>
+    <article class="card" id="infra" data-k="auto">
+      <img class="shot" src="infra.png" alt="" loading="lazy">
+      <div class="top"><span class="tag"><i style="background:var(--auto)"></i>Automation</span><span class="st">Live</span></div>
+      <h3>Self-hosted infrastructure</h3>
+      <p class="mute">Apps, n8n workflows and scheduled jobs run in Docker on Linux with Portainer, reverse proxies, health checks, backups and controlled recovery. Code lives in Git and GitHub, with pull requests and tests.</p>
+      <div class="chips"><span>Docker</span><span>Portainer</span><span>n8n</span><span>GitHub</span><span>pytest</span></div>
+    </article>
+    <article class="card" id="ai-dev" data-k="ai">
+      <img class="shot" src="ai-dev.png" alt="" loading="lazy">
+      <div class="top"><span class="tag"><i style="background:var(--ai)"></i>AI</span><span class="st">Daily practice</span></div>
+      <h3>AI-assisted development</h3>
+      <p class="mute">Requirements written up front, agentic coding agents directed to implement, and every change reviewed and evaluated against real data before it ships.</p>
+      <div class="chips"><span>Claude Code</span><span>Codex</span><span>OpenAI API</span><span>Agentic workflows</span><span>Prompt engineering</span></div>
+    </article>
+  </div></div>
+
+  <div class="grp"><p class="sub">Websites</p>
+  <div class="cards">
+    <article class="card" id="kepeli" data-k="web">
+      <img class="shot" src="kepeli.png" alt="" loading="lazy">
+      <span class="tag"><i style="background:var(--web)"></i>Web</span>
+      <h3>Kepeli Accounting Group</h3>
+      <p class="mute">Website for a firm of registered tax agents in Capalaba, Queensland.</p>
+      <a class="go" href="https://kepeli.com.au">kepeli.com.au</a>
+    </article>
+    <article class="card" id="wgg" data-k="web">
+      <img class="shot" src="wgg.png" alt="" loading="lazy">
+      <span class="tag"><i style="background:var(--web)"></i>Web</span>
+      <h3>Wealth and Growth Group</h3>
+      <p class="mute">Squarespace website and marketing emails for a mortgage broking business.</p>
+      <a class="go" href="https://wealthandgrowthgroup.com.au">wealthandgrowthgroup.com.au</a>
+    </article>
+    <article class="card" id="msc" data-k="web">
+      <img class="shot" src="msc.png" alt="" loading="lazy">
+      <span class="tag"><i style="background:var(--web)"></i>Web</span>
+      <h3>MS Counselling</h3>
+      <p class="mute">Redesign of a counselling practice's Wix site: new palette and logo, rebuilt pages, and online booking through Halaxy.</p>
+      <a class="go" href="https://mscounselling.com.au">mscounselling.com.au</a>
+    </article>
+  </div></div>
+</div></section>
+
+<style>
+.do{border-top:1px solid var(--rule)}
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--rule)}
+.svc div{padding:20px 20px 8px 0;border-right:1px solid var(--rule);padding-left:20px}
+.svc div:first-child{padding-left:0}
+.svc div:last-child{border-right:0}
+.svc i{display:block;width:34px;height:10px;border-radius:5px;margin-bottom:14px}
+.svc h3{font-size:19px;letter-spacing:0;margin-bottom:8px}
+.svc p{font-size:15px;margin:0}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc div{border-right:0;padding-left:0;border-bottom:1px solid var(--rule);padding-bottom:18px}.svc div:nth-child(odd){padding-right:24px}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band do" id="do"><div class="wrap">
+  <h2>Core skills</h2>
+  <div class="svc">
+    <div><i style="background:var(--red)"></i><h3>Business systems and internal tools</h3><p class="mute">Full-stack internal web apps, CRM and workflow tools, role-based access, bilingual English/Japanese interfaces.</p></div>
+    <div><i style="background:var(--data)"></i><h3>Data engineering, BI and analytics</h3><p class="mute">ETL pipelines, data modelling and quality, Power BI and DAX, KPI dashboards, revenue and commercial analysis, financial reconciliation.</p></div>
+    <div><i style="background:var(--auto)"></i><h3>Process automation and integration</h3><p class="mute">Workflow automation with Python, REST and GraphQL APIs, webhooks and n8n; scheduled jobs, monitoring and data-freshness checks.</p></div>
+    <div><i style="background:var(--ai)"></i><h3>AI and LLM integration</h3><p class="mute">Production LLM features: retrieval-augmented generation (RAG), prompt engineering, tool/function calling, structured outputs and human-in-the-loop review — plus agentic, AI-assisted development with code review, testing and evals.</p></div>
+    <div><i style="background:var(--web)"></i><h3>Web development</h3><p class="mute">Business websites on WordPress, Squarespace and Wix, HTML/CSS/JavaScript, online booking and email marketing.</p></div>
+  </div>
+</div></section>
+
+<style>
+.about{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;margin-top:24px}
+.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
+.tl time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl b{display:block}
+.skills{display:grid;gap:16px}
+.skills h3{font-size:16px;letter-spacing:0;margin-bottom:6px}
+.skills .chips span{background:var(--bg)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="two">
+    <div>
+      <p>Kitsune combines technical delivery with business analysis. A background in sales, reservations and customer insight means the commercial problem comes first, and systems are designed around how teams actually work.</p>
+      <p>The current engagement owns business systems and analytics across seven departments: gathering requirements from stakeholders, prioritising the backlog, building and testing with end users, running training, and providing ongoing production support.</p>
+      <p>Based in Hokkaido, Japan. Native English, with working Japanese (JLPT N3, working towards N2).</p>
+      <ul class="tl">
+        <li><time>2026–now</time><div><b>Manager, Business Systems &amp; Analytics</b><span class="mute">Hospitality &amp; property group, Japan</span></div></li>
+        <li><time>Jan–Aug 2026</time><div><b>Project Lead, Property Management</b><span class="mute">Same group</span></div></li>
+        <li><time>2023–2025</time><div><b>Sales &amp; Reservations Manager / Data Analyst</b><span class="mute">Ski-resort hospitality, Japan</span></div></li>
+      </ul>
+    </div>
+    <div class="skills">
+      <div><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>JavaScript</span><span>HTML/CSS</span><span>DAX</span><span>Power Query M</span><span>PowerShell</span></div></div>
+      <div><h3>Apps and data</h3><div class="chips"><span>Streamlit</span><span>FastAPI</span><span>Pydantic</span><span>pandas</span><span>SQLite</span><span>MySQL</span><span>Power BI</span><span>Excel</span></div></div>
+      <div><h3>Integrations</h3><div class="chips"><span>Booking/PMS APIs</span><span>Freshdesk</span><span>Freshsales</span><span>Cognito Forms</span><span>Mailchimp</span><span>Microsoft Graph</span><span>SharePoint</span><span>GA4</span><span>Google Ads</span><span>Meta</span><span>REST</span><span>GraphQL</span><span>Selenium</span></div></div>
+      <div><h3>Infrastructure</h3><div class="chips"><span>Docker</span><span>Portainer</span><span>Linux</span><span>n8n</span><span>Git/GitHub</span><span>pytest</span><span>MSAL/OAuth</span></div></div>
+      <div><h3>AI</h3><div class="chips"><span>LLM integration</span><span>RAG</span><span>Prompt engineering</span><span>Function calling</span><span>Structured outputs</span><span>Human-in-the-loop</span><span>Agentic workflows</span><span>OpenAI API</span><span>Claude Code</span><span>Codex</span></div></div>
+      <div><h3>Web</h3><div class="chips"><span>WordPress</span><span>Squarespace</span><span>Wix</span></div></div>
+      <div><h3>Education</h3><p class="mute" style="margin:0">University of Queensland: Bachelor of Business Management and Bachelor of Human Movement Studies; Graduate Certificate in Information Technology.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact .links{display:grid;gap:6px}
+.contact .links a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding:12px 0;text-decoration:none;font-weight:700;font-size:17px}
+.contact .links a:hover,.contact .links a:focus-visible{color:var(--web)}
+.contact .links em{font-style:normal;font-weight:400;opacity:.7;overflow-wrap:anywhere}
+footer{padding:18px max(5vw,16px);font-size:14px;background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent)}
+@media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap in">
+  <div>
+    <h2>Let's talk.</h2>
+    <p style="opacity:.8;margin-top:14px">Open to data analyst, BI, business systems, automation and AI integration roles or contracts: remote, Japan or Australia.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:kitsune.data@gmail.com">Email <em>kitsune.data@gmail.com</em></a>
+    <a href="mailto:kitsune.data@gmail.com?subject=CV%20request">CV <em>Available on request</em></a>
+  </div>
+</div></section>
+<footer><div class="wrap">kitsune · Hokkaido, Japan · working remote worldwide</div></footer>
+
+<script>
+{
+const lines=[
+  {k:'apps',n:'Apps',c:'var(--red)',st:[['Staff app','staff-app'],['Maintenance app','facilities'],['Stakeholder reports','owner-emails']]},
+  {k:'data',n:'Data',c:'var(--data)',st:[['Revenue','revenue'],['Report fixes','accuracy'],['Pipeline','pipeline'],['Marketing','marketing'],['Pricing','pricing']]},
+  {k:'auto',n:'Automation',c:'var(--auto)',st:[['Guest emails','guest-comms'],['Daily ops','daily-ops'],['Servers','infra']]},
+  {k:'ai',n:'AI',c:'var(--ai)',st:[['Enquiry assistant','ai-enquiry'],['AI coding','ai-dev']]},
+  {k:'web',n:'Web',c:'var(--web)',st:[['Kepeli','kepeli'],['WGG','wgg'],['MS Counselling','msc']]}
+];
+const SH={'Maintenance app':'Maint.','Stakeholder reports':'Reports','Enquiry assistant':'Enquiries','Report fixes':'Fixes','Marketing':'Mktg','AI coding':'AI dev','MS Counselling':'MSC'};
+const s=document.getElementById('mapsvg');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<560,lw=narrow?7:8,r=narrow?8:9;
+  const x0=narrow?14:120,x1=W-24,rows=lines.length;
+  const rowH=(H-40)/rows;
+  let g='';
+  lines.forEach((L,i)=>{
+    const yA=(narrow?34:24)+rowH*i+rowH*0.45, yB=yA+Math.min(rowH*0.26,30);
+    const jx=x0+(x1-x0)*(i===1?0.62:0.38),j=Math.abs(yB-yA);
+    const yAt=x=>x<=jx?yA:(x>=jx+j?yB:yA+(yB-yA)*(x-jx)/j);
+    g+=`<path d="M${x0} ${yA}H${jx}L${jx+j} ${yB}H${x1}" fill="none" stroke="${L.c}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(narrow)g+=`<text class="ln" x="${x0-4}" y="${yA-r-12}">${L.n}</text>`;
+    else g+=`<text class="ln" x="${x0-24}" y="${yA+5}" text-anchor="end">${L.n}</text>`;
+    const n=L.st.length;
+    L.st.forEach((S,k)=>{
+      let x=x0+24+(x1-x0-48)*(n===1?0.5:k/(n-1));
+      if(Math.abs(x-jx)<r*2||Math.abs(x-jx-j)<r*2)x+= (x<jx+j/2?-r*2.5:r*2.5);
+      const y=yAt(x),up=narrow?(k%2===1):true;
+      const anchor=k===0?'start':(k===n-1?'end':'middle'),tx=k===0?x-r:(k===n-1?x+r:x);
+      g+=`<a href="#${S[1]}" aria-label="${S[0]}"><circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="${narrow?3:4}"/>`;
+      const lab=narrow&&SH[S[0]]?SH[S[0]]:S[0];
+      g+=`<text x="${tx}" y="${up?y-r-10:y+r+20}" text-anchor="${anchor}">${lab}</text></a>`;
+    });
+  });
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+const btns=[...document.querySelectorAll('.filters button')],cards=[...document.querySelectorAll('.card')];
+const setF=f=>{btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));cards.forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.k!==f));document.querySelectorAll('.grp').forEach(g=>g.classList.toggle('hide',!g.querySelector('.card:not(.hide)')));};
+btns.forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
+s.addEventListener('click',e=>{const a=e.target.closest('a');if(a)setF('all');});
+}
+</script>
+</body>
+</html>
