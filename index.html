@@ -67,7 +67,7 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .hero{padding-bottom:clamp(24px,3vw,40px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 .hero h1{font-size:clamp(36px,5.4vw,60px)}
-.hero .lede{font-size:18px;margin:0}
+.hero .lede{font-size:18px;margin:0;color:var(--mute);line-height:1.6}
 .map{margin-top:24px;min-height:330px}
 .map svg text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .map svg text.ln{font-weight:800;font-size:15px}
@@ -75,8 +75,8 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .map svg a{cursor:pointer}
 .cap{font-size:14px;margin:8px 0 0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px 36px;margin-top:28px}
-.facts div{font-size:15px}
-.facts b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.facts div{font-size:14px;color:var(--mute)}
+.facts b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
 .fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:22px}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
@@ -117,9 +117,9 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .filters button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .filters button:focus-visible{outline:3px solid var(--data);outline-offset:2px}
 .sub{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:40px 0 0}
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.card{border:1px solid var(--rule);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg);scroll-margin-top:84px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:24px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;background:var(--bg);scroll-margin-top:84px}
 .card .shot{width:100%;aspect-ratio:1200/750;object-fit:cover;border:1px solid var(--rule);border-radius:8px;background:#fff;display:block}
 .card.big .shot{align-self:center}
 .card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -128,12 +128,12 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .card .tag i{width:22px;height:8px;border-radius:4px;display:inline-block}
 .st{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--auto) 16%,var(--bg));color:light-dark(#006b3c,#5fd39a);white-space:nowrap}
 .st.trial{background:color-mix(in srgb,var(--web) 22%,var(--bg));color:light-dark(#7a5600,#ffd166)}
-.card h3{font-size:22px}
-.card p{margin:0;font-size:15px}
-.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px}
-.card dt{font-weight:700}
+.card h3{font-size:21px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
+.card dl{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:11px 16px;font-size:14.5px;line-height:1.5;align-items:start}
+.card dt{font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:3px}
 .card dd{margin:0;color:var(--mute)}
-.card dd.imp{color:var(--ink);font-weight:700}
+.card dd.imp{color:var(--ink);font-weight:600}
 .card details summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center}
 .card details p{margin-top:6px}
 .card a.go{font-weight:700;text-decoration:none;margin-top:auto}
@@ -368,6 +368,7 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 
 <style>
 .about{background:var(--panel)}
+.about .two p{color:var(--mute);line-height:1.6}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;margin-top:24px}
 .tl{list-style:none;margin:8px 0 0;padding:0}
 .tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
