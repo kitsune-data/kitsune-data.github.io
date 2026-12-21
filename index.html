@@ -29,12 +29,12 @@
    COLOUR white ground, ink black, line colours blue (data), amber (web), green (automation), red accent; night #0e1116
    TYPE Figtree 800 display + Figtree 400/500 text
    LAYOUT title and intro across the top, map full width beneath, then project cards; phone stacks title, map, cards */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5a626c,#9aa3ad);--rule:light-dark(#e3e6ea,#262b33);--panel:light-dark(#f4f6f8,#161a21);--data:#1668b8;--web:#737e8b;--auto:#737e8b;--ai:#737e8b;--red:#737e8b;--accent:#1668b8}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5a626c,#9aa3ad);--rule:light-dark(#ccd2d9,#2d333c);--panel:light-dark(#f4f6f8,#161a21);--data:#1668b8;--web:#737e8b;--auto:#737e8b;--ai:#737e8b;--red:#737e8b;--accent:#1668b8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px)}
 p{margin:0 0 12px;max-width:66ch}
 a{color:inherit}
@@ -51,7 +51,7 @@ a{color:inherit}
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
-nav .me{font-weight:800;font-size:18px;margin-right:auto;text-decoration:none}
+nav .me{font-weight:700;font-size:18px;margin-right:auto;text-decoration:none}
 nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
 nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 </style>
@@ -76,7 +76,7 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .cap{font-size:14px;margin:8px 0 0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px 36px;margin-top:28px}
 .facts div{font-size:14px;color:var(--mute)}
-.facts b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.facts b{display:block;font-size:clamp(34px,4vw,46px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
 .fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:22px}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
@@ -116,7 +116,7 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .filters button i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .filters button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .filters button:focus-visible{outline:3px solid var(--data);outline-offset:2px}
-.sub{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:40px 0 0}
+.sub{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:40px 0 0}
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:24px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:24px}
 .card{border:1px solid var(--rule);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;background:var(--bg);scroll-margin-top:84px}
@@ -130,19 +130,19 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .card.big .shot{align-self:center}
 .card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
-.card .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.card .tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
 .card .tag i{width:22px;height:8px;border-radius:4px;display:inline-block}
-.st{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--auto) 16%,var(--bg));color:light-dark(#006b3c,#5fd39a);white-space:nowrap}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--auto) 16%,var(--bg));color:light-dark(#006b3c,#5fd39a);white-space:nowrap}
 .st.trial{background:color-mix(in srgb,var(--web) 22%,var(--bg));color:light-dark(#7a5600,#ffd166)}
-.card h3{font-size:21px;letter-spacing:-.01em;line-height:1.25}
+.card h3{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .card p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
 .card dl{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:11px 16px;font-size:14.5px;line-height:1.5;align-items:start}
 .card dt{font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:3px}
 .card dd{margin:0;color:var(--mute)}
-.card dd.imp{color:var(--ink);font-weight:600}
-.card details summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center}
+.card dd.imp{color:var(--ink);font-weight:500}
+.card details summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
 .card details p{margin-top:6px}
-.card a.go{font-weight:700;text-decoration:none;margin-top:auto}
+.card a.go{font-weight:600;text-decoration:none;margin-top:auto}
 .card a.go:hover,.card a.go:focus-visible{text-decoration:underline}
 .card .chips{margin-top:auto;padding-top:4px}
 .card.hide,.grp.hide{display:none}
@@ -371,7 +371,7 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;margin-top:24px}
 .tl{list-style:none;margin:8px 0 0;padding:0}
 .tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
-.tl time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl time{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl b{display:block}
 .skills{display:grid;gap:16px}
 .skills h3{font-size:16px;letter-spacing:0;margin-bottom:6px}
@@ -409,7 +409,7 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
 .contact h2{font-size:clamp(32px,4.4vw,52px)}
 .contact .links{display:grid;gap:6px}
-.contact .links a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding:12px 0;text-decoration:none;font-weight:700;font-size:17px}
+.contact .links a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding:12px 0;text-decoration:none;font-weight:600;font-size:17px}
 .contact .links a:hover,.contact .links a:focus-visible{color:var(--web)}
 .contact .links em{font-style:normal;font-weight:400;opacity:.7;overflow-wrap:anywhere}
 footer{padding:18px max(5vw,16px);font-size:14px;background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent)}
