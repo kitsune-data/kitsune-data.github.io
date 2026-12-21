@@ -120,7 +120,13 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:24px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:24px}
 .card{border:1px solid var(--rule);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;background:var(--bg);scroll-margin-top:84px}
-.card .shot{width:100%;aspect-ratio:1200/750;object-fit:cover;border:1px solid var(--rule);border-radius:8px;background:#fff;display:block}
+.card .shot{width:100%;aspect-ratio:1200/750;object-fit:cover;border:1px solid var(--rule);border-radius:8px;background:#fff;display:block;cursor:zoom-in;transition:border-color .15s,box-shadow .15s}
+.card .shot:hover{border-color:var(--accent);box-shadow:0 2px 14px rgba(22,104,184,.14)}
+.lb{position:fixed;inset:0;background:rgba(12,15,20,.86);display:none;align-items:center;justify-content:center;padding:4vmin;z-index:120;cursor:zoom-out;opacity:0;transition:opacity .15s}
+.lb.open{display:flex;opacity:1}
+.lb img{max-width:96vw;max-height:94vh;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12)}
+.lb .x{position:absolute;top:18px;right:22px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.lb .x:hover{background:rgba(255,255,255,.26)}
 .card.big .shot{align-self:center}
 .card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
@@ -181,7 +187,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
         <div class="top"><span class="tag"><i style="background:var(--red)"></i>Apps</span><span class="st">Live</span></div>
         <h3>Staff operations app</h3>
         <dl>
-          <dt>Challenge</dt><dd>Seven departments juggling separate systems and spreadsheets.</dd>
           <dt>Solution</dt><dd>One internal app for bookings, reception, enquiries, quotes, CRM, owner reporting and dashboards.</dd>
           <dt>Impact</dt><dd class="imp">Adopted across 7 departments, with 60 staff accounts.</dd>
         </dl>
@@ -196,7 +201,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
         <div class="top"><span class="tag"><i style="background:var(--ai)"></i>AI</span><span class="st">Live</span></div>
         <h3>AI enquiry assistant</h3>
         <dl>
-          <dt>Challenge</dt><dd>Staff gathered customer history and property facts by hand for every reply.</dd>
           <dt>Solution</dt><dd>A retrieval-augmented (RAG) LLM assistant that pulls CRM, property and past-correspondence context into the prompt and drafts replies, messages and call briefs.</dd>
           <dt>Impact</dt><dd class="imp">Faster, better-informed replies, with human-in-the-loop review and approval on every message before it sends.</dd>
         </dl>
@@ -209,7 +213,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
         <div class="top"><span class="tag"><i style="background:var(--auto)"></i>Automation</span><span class="st">Live</span></div>
         <h3>Multilingual guest communications</h3>
         <dl>
-          <dt>Challenge</dt><dd>Every booking email was adapted by hand for property, season, language and booking type.</dd>
           <dt>Solution</dt><dd>A rule-driven email journey in English, Japanese and Chinese, connected to live booking data.</dd>
           <dt>Impact</dt><dd class="imp">10,000+ emails a year automated, consistent and accurate.</dd>
         </dl>
@@ -222,7 +225,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
         <div class="top"><span class="tag"><i style="background:var(--red)"></i>Apps</span><span class="st">Live</span></div>
         <h3>Maintenance &amp; helpdesk app</h3>
         <dl>
-          <dt>Challenge</dt><dd>Maintenance tickets searched, edited and created one at a time.</dd>
           <dt>Solution</dt><dd>A bilingual English/Japanese app on the helpdesk: search, daily priorities, bulk updates and recurring tasks.</dd>
           <dt>Impact</dt><dd class="imp">Cut the team's most frequent tasks from one-by-one edits to guided, validated bulk workflows.</dd>
         </dl>
@@ -235,7 +237,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
         <div class="top"><span class="tag"><i style="background:var(--data)"></i>Data</span><span class="st">Ongoing</span></div>
         <h3>Revenue and commercial analysis</h3>
         <dl>
-          <dt>Challenge</dt><dd>Headline revenue totals masked where the real seasonal gaps and under-performing properties were.</dd>
           <dt>Solution</dt><dd>Fortnightly commercial reviews for senior leadership — booking pace and pickup, occupancy, ADR, channel mix and like-for-like property performance against budget and prior year.</dd>
           <dt>Impact</dt><dd class="imp">Replaced broad discounting with targeted, date-specific minimum-stay and pricing moves, and refocused seasonal marketing on the biggest gaps.</dd>
         </dl>
@@ -248,7 +249,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
         <div class="top"><span class="tag"><i style="background:var(--data)"></i>Data</span><span class="st">Live</span></div>
         <h3>Fixing inherited reporting</h3>
         <dl>
-          <dt>Challenge</dt><dd>Inherited Power BI reports where dashboards and exports disagreed.</dd>
           <dt>Solution</dt><dd>Traced and fixed voided postings, a double-counting join and broken property mappings.</dd>
           <dt>Impact</dt><dd class="imp">Restored data integrity: totals reconcile with source systems.</dd>
         </dl>
@@ -261,7 +261,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
         <div class="top"><span class="tag"><i style="background:var(--auto)"></i>Automation</span><span class="st">Live</span></div>
         <h3>Daily operations automation</h3>
         <dl>
-          <dt>Challenge</dt><dd>Teams compiled booking, payment and arrival information by hand every day.</dd>
           <dt>Solution</dt><dd>Scheduled pipelines for handovers, run sheets, payment follow-ups and emergency reports.</dd>
           <dt>Impact</dt><dd class="imp">Daily reporting that runs reliably with minimal manual prep and flags its own stale data.</dd>
         </dl>
@@ -471,6 +470,15 @@ const btns=[...document.querySelectorAll('.filters button')],cards=[...document.
 const setF=f=>{btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));cards.forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.k!==f));document.querySelectorAll('.grp').forEach(g=>g.classList.toggle('hide',!g.querySelector('.card:not(.hide)')));};
 btns.forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
 s.addEventListener('click',e=>{const a=e.target.closest('a');if(a)setF('all');});
+
+const lb=document.createElement('div');lb.className='lb';lb.setAttribute('aria-hidden','true');
+lb.innerHTML='<button class="x" aria-label="Close">&times;</button><img alt="">';
+document.body.appendChild(lb);
+const lbimg=lb.querySelector('img');
+const closeLb=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbimg.src='';};
+document.querySelectorAll('img.shot').forEach(im=>{im.addEventListener('click',()=>{lbimg.src=im.currentSrc||im.src;lb.classList.add('open');lb.setAttribute('aria-hidden','false');});});
+lb.addEventListener('click',e=>{if(e.target!==lbimg)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
 }
 </script>
 </body>
